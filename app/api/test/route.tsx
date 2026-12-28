@@ -6,7 +6,7 @@ import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 
 const CACHE_KEY = "project-4:all-questions";
-const CACHE_TTL = 300;
+const CACHE_TTL = 86400;
 const MAX_QUESTIONS = 180;
 
 const fail = (message: string, status: number) =>
