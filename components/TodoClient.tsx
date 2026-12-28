@@ -173,17 +173,17 @@ function TodoClient() {
           </div>
 
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            My <span className="text-indigo-400">Todos</span>
+            My <span className="text-indigo-400">Notes</span>
           </h1>
 
           <p className="mt-3 text-slate-400">
             Organize your thoughts and get things done.
           </p>
 
-          <button onClick={handleLogout} className="px-4 py-2 bg-red-500 my-2">
+          <button onClick={handleLogout} className="px-4 py-2 cursor-pointer bg-red-500 my-2">
             Logout
           </button>
-          <button onClick={()=> route.push("/test")} className="px-4 py-2 mx-3 bg-red-500 my-2">
+          <button onClick={()=> route.push("/test")} className="px-4 py-2 mx-3 cursor-pointer bg-red-500 my-2">
             Question
           </button>
         </header>
@@ -211,7 +211,7 @@ function TodoClient() {
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-xl font-semibold">
-                {editingId ? "Edit Todo" : "Create a Todo"}
+                {editingId ? "Edit Note" : "Create a Note"}
               </h2>
               <p className="mt-1 text-sm text-slate-400">
                 {editingId
@@ -237,7 +237,7 @@ function TodoClient() {
                 htmlFor="title"
                 className="mb-2 block text-sm font-medium text-slate-300"
               >
-                Todo Title
+                Note Title
               </label>
 
               <input
@@ -256,7 +256,7 @@ function TodoClient() {
                 htmlFor="content"
                 className="mb-2 block text-sm font-medium text-slate-300"
               >
-                Todo Content
+                Note Content
               </label>
 
               <textarea
@@ -278,8 +278,8 @@ function TodoClient() {
               {saving
                 ? "Saving..."
                 : editingId
-                  ? "Update Todo"
-                  : "+ Create Todo"}
+                  ? "Update Note"
+                  : "+ Create Note"}
             </button>
           </form>
         </section>
@@ -289,21 +289,21 @@ function TodoClient() {
           <h2 className="text-xl font-semibold">Your Tasks</h2>
 
           <span className="rounded-full bg-slate-800 px-3 py-1 text-sm text-slate-300">
-            {todos.length} {todos.length === 1 ? "Todo" : "Todos"}
+            {todos.length} {todos.length === 1 ? "Note" : "Notes"}
           </span>
         </div>
 
         {/* Todo List */}
         {loading ? (
           <div className="rounded-2xl border border-slate-800 bg-slate-900 py-16 text-center text-slate-400">
-            Loading your todos...
+            Loading your Notes...
           </div>
         ) : todos.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/50 py-16 text-center">
             <div className="mb-4 text-4xl">📝</div>
-            <h3 className="text-lg font-medium">No todos yet</h3>
+            <h3 className="text-lg font-medium">No Notes yet</h3>
             <p className="mt-2 text-sm text-slate-400">
-              Create your first todo using the form above.
+              Create your first Note using the form above.
             </p>
           </div>
         ) : (
@@ -319,7 +319,7 @@ function TodoClient() {
                   </h3>
 
                   <span className="shrink-0 rounded-md bg-indigo-500/10 px-2 py-1 text-xs text-indigo-300">
-                    Todo
+                    Note
                   </span>
                 </div>
 
