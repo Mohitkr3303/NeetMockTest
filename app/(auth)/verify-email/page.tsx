@@ -1,3 +1,4 @@
+"use client";
 import OtpVerification from "@/components/OtpVerification";
 import { useSearchParams } from "next/navigation";
 
