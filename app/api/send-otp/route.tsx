@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
 
     const { data, error } = await resend.emails.send({
       from: process.env.EMAIL_FROM!,
-      to: email,
+      to: "mohit.hatwal.2004@gmail.com",
       subject: "Your verification code",
       react: OtpEmail({
         otp: otpGenerate,
