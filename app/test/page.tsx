@@ -11,8 +11,10 @@ type Question = {
 };
 type Result = { score: number; total: number; correct: Record<number, number> };
 
-const select = "rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900";
-const button = "cursor-pointer rounded-lg bg-teal-700 px-5 py-2 font-medium text-white hover:bg-teal-800";
+const select =
+  "rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900";
+const button =
+  "cursor-pointer rounded-lg bg-teal-700 px-5 py-2 font-medium text-white hover:bg-teal-800";
 const levels: Record<string, string> = {
   easy: "bg-green-100 text-green-800",
   medium: "bg-amber-100 text-amber-800",
@@ -20,13 +22,18 @@ const levels: Record<string, string> = {
 };
 
 const syllabus: Record<string, string> = {
-  Physics: "Physics and Measurement;Kinematics;Laws of Motion;Work, Energy and Power;Rotational Motion;Gravitation;Properties of Solids and Liquids;Thermodynamics;Kinetic Theory of Gases;Oscillations and Waves;Electrostatics;Current Electricity;Magnetic Effects of Current and Magnetism;Electromagnetic Induction and Alternating Currents;Electromagnetic Waves;Optics;Dual Nature of Matter and Radiation;Atoms and Nuclei;Electronic Devices;Experimental Skills",
-  Chemistry: "Some Basic Concepts in Chemistry;Atomic Structure;Chemical Bonding and Molecular Structure;Chemical Thermodynamics;Solutions;Equilibrium;Redox Reactions and Electrochemistry;Chemical Kinetics;Classification of Elements and Periodicity;p-Block Elements;d- and f-Block Elements;Coordination Compounds;Purification and Characterisation of Organic Compounds;Basic Principles of Organic Chemistry;Hydrocarbons;Organic Compounds Containing Halogens;Organic Compounds Containing Oxygen;Organic Compounds Containing Nitrogen;Biomolecules;Principles Related to Practical Chemistry",
-  Biology: "Diversity in Living World;Structural Organisation in Animals and Plants;Cell Structure and Function;Plant Physiology;Human Physiology;Reproduction;Genetics and Evolution;Biology and Human Welfare;Biotechnology and Its Applications;Ecology and Environment",
+  Physics:
+    "Physics and Measurement;Kinematics;Laws of Motion;Work, Energy and Power;Rotational Motion;Gravitation;Properties of Solids and Liquids;Thermodynamics;Kinetic Theory of Gases;Oscillations and Waves;Electrostatics;Current Electricity;Magnetic Effects of Current and Magnetism;Electromagnetic Induction and Alternating Currents;Electromagnetic Waves;Optics;Dual Nature of Matter and Radiation;Atoms and Nuclei;Electronic Devices;Experimental Skills",
+  Chemistry:
+    "Some Basic Concepts in Chemistry;Atomic Structure;Chemical Bonding and Molecular Structure;Chemical Thermodynamics;Solutions;Equilibrium;Redox Reactions and Electrochemistry;Chemical Kinetics;Classification of Elements and Periodicity;p-Block Elements;d- and f-Block Elements;Coordination Compounds;Purification and Characterisation of Organic Compounds;Basic Principles of Organic Chemistry;Hydrocarbons;Organic Compounds Containing Halogens;Organic Compounds Containing Oxygen;Organic Compounds Containing Nitrogen;Biomolecules;Principles Related to Practical Chemistry",
+  Biology:
+    "The Living World;Biological Classification;Plant Kingdom;Animal Kingdom;Morphology of Flowering Plants;Anatomy of Flowering Plants;Structural Organisation in Animals;Cell: The Unit of Life;Biomolecules;Cell Cycle and Cell Division;Photosynthesis in Higher Plants;Respiration in Plants;Plant Growth and Development;Breathing and Exchange of Gases;Body Fluids and Circulation;Excretory Products and Their Elimination;Locomotion and Movement;Neural Control and Coordination;Chemical Coordination and Integration;Sexual Reproduction in Flowering Plants;Human Reproduction;Reproductive Health;Principles of Inheritance and Variation;Molecular Basis of Inheritance;Evolution;Human Health and Disease;Microbes in Human Welfare;Biotechnology: Principles and Processes;Biotechnology and Its Applications;Organisms and Populations;Ecosystem;Biodiversity and Conservation",
 };
 
 const errorText = (e: unknown) =>
-  axios.isAxiosError(e) ? e.response?.data?.message || e.message : "Something went wrong";
+  axios.isAxiosError(e)
+    ? e.response?.data?.message || e.message
+    : "Something went wrong";
 
 const headings = ["Answer", "Steps", "Why others are wrong", "Remember"];
 
@@ -35,7 +42,9 @@ function Explanation({ text }: { text: string }) {
 
   for (const raw of text.replace(/\*\*|^#+\s*/gm, "").split("\n")) {
     let line = raw.trim();
-    const title = headings.find((h) => line.toLowerCase().startsWith(`${h.toLowerCase()}:`));
+    const title = headings.find((h) =>
+      line.toLowerCase().startsWith(`${h.toLowerCase()}:`),
+    );
     if (title) {
       sections.push({ title, lines: [] });
       line = line.slice(title.length + 1).trim();
@@ -48,9 +57,20 @@ function Explanation({ text }: { text: string }) {
   return (
     <div className="mt-3 space-y-3 break-words rounded-xl border border-teal-200 bg-teal-50 p-3 text-[15px] leading-relaxed sm:p-4">
       {sections.map((s, i) => (
-        <div key={i} className={s.title === "Answer" ? "rounded-lg bg-white p-3 font-semibold" : ""}>
-          {s.title && <h3 className="mb-1 text-sm font-bold text-teal-800">{s.title}</h3>}
-          {s.lines.map((l, n) => <p key={n} className="mb-1.5 last:mb-0">{l}</p>)}
+        <div
+          key={i}
+          className={
+            s.title === "Answer" ? "rounded-lg bg-white p-3 font-semibold" : ""
+          }
+        >
+          {s.title && (
+            <h3 className="mb-1 text-sm font-bold text-teal-800">{s.title}</h3>
+          )}
+          {s.lines.map((l, n) => (
+            <p key={n} className="mb-1.5 last:mb-0">
+              {l}
+            </p>
+          ))}
         </div>
       ))}
     </div>
@@ -80,9 +100,20 @@ function AskAI({ id }: { id: number }) {
 
   return (
     <div className="mt-3">
-      <button type="button" onClick={ask} disabled={loading} aria-expanded={open}
-        className="min-h-11 w-full cursor-pointer rounded-lg border border-teal-700 px-4 py-2 text-sm font-medium text-teal-800 hover:bg-teal-50 disabled:opacity-50 sm:w-auto">
-        {loading ? "Thinking..." : !answer ? "Ask AI" : open ? "Hide answer" : "Show answer"}
+      <button
+        type="button"
+        onClick={ask}
+        disabled={loading}
+        aria-expanded={open}
+        className="min-h-11 w-full cursor-pointer rounded-lg border border-teal-700 px-4 py-2 text-sm font-medium text-teal-800 hover:bg-teal-50 disabled:opacity-50 sm:w-auto"
+      >
+        {loading
+          ? "Thinking..."
+          : !answer
+            ? "Ask AI"
+            : open
+              ? "Hide answer"
+              : "Show answer"}
       </button>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
       {open && <Explanation text={answer} />}
@@ -92,13 +123,18 @@ function AskAI({ id }: { id: number }) {
 
 export default function MockTest() {
   const [available, setAvailable] = useState<number | null>(null);
-  const [filter, setFilter] = useState({ chapter: "", difficulty: "", count: "20" });
+  const [filter, setFilter] = useState({
+    chapter: "",
+    difficulty: "",
+    count: "20",
+  });
   const [questions, setQuestions] = useState<Question[]>([]);
   const [picked, setPicked] = useState<Record<number, number>>({});
   const [result, setResult] = useState<Result | null>(null);
   const [left, setLeft] = useState(0);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [subject, setSubject] = useState("");
 
   const fail = (e: unknown) => setMessage(errorText(e));
   const set = (e: ChangeEvent<HTMLSelectElement>) => {
@@ -114,7 +150,9 @@ export default function MockTest() {
 
   // All chapters + all levels: every option. Otherwise: only what you really have
   const isAll = !filter.chapter && !filter.difficulty;
-  const sizes = [10, 20, 45, 90, 180].filter((n) => isAll || n < (available ?? 0));
+  const sizes = [10, 20, 45, 90, 180].filter(
+    (n) => isAll || n < (available ?? 0),
+  );
   if (!isAll && available && available <= 180) sizes.push(available);
   const count = sizes.includes(Number(filter.count))
     ? Number(filter.count)
@@ -127,7 +165,11 @@ export default function MockTest() {
     setAvailable(null);
     axios
       .get<{ available: number }>("/api/test", {
-        params: { meta: 1, chapter: filter.chapter, difficulty: filter.difficulty },
+        params: {
+          meta: 1,
+          chapter: filter.chapter,
+          difficulty: filter.difficulty,
+        },
         signal: controller.signal,
       })
       .then((r) => setAvailable(r.data.available))
@@ -187,9 +229,13 @@ export default function MockTest() {
   const style = (q: Question, n: number) => {
     if (result) {
       if (result.correct[q.id] === n) return "border-green-600 bg-green-100";
-      return picked[q.id] === n ? "border-red-600 bg-red-100" : "border-gray-200";
+      return picked[q.id] === n
+        ? "border-red-600 bg-red-100"
+        : "border-gray-200";
     }
-    return picked[q.id] === n ? "border-teal-700 bg-teal-50" : "border-gray-200 hover:bg-gray-50";
+    return picked[q.id] === n
+      ? "border-teal-700 bg-teal-50"
+      : "border-gray-200 hover:bg-gray-50";
   };
 
   return (
@@ -199,31 +245,76 @@ export default function MockTest() {
 
         {!running && (
           <div className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row sm:flex-wrap">
-            <select name="chapter" value={filter.chapter} onChange={set} className={`${select} w-full sm:w-72`}>
-              <option value="">All chapters</option>
+            <select
+              name="chapter"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className={`${select} w-full sm:w-72`}
+            >
+              <option value="">All Subject</option>
               {Object.entries(syllabus).map(([subject, list]) => (
-                <optgroup key={subject} label={subject}>
-                  {list.split(";").map((c) => <option key={c} value={c}>{c}</option>)}
-                </optgroup>
+                <option key={subject} value={subject}>
+                  {subject}
+                </option>
               ))}
             </select>
-            <select name="difficulty" value={filter.difficulty} onChange={set} className={select}>
+            <select
+              name="chapter"
+              value={filter.chapter}
+              onChange={set}
+              className={`${select} w-full sm:w-72`}
+            >
+              <option value="">All chapters</option>
+              {Object.entries(syllabus).map(([sub, list]) => {
+                if (sub == subject) {
+                  return (
+                    <span key={list}>
+                      {list.split(";").map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </span>
+                  );
+                }
+              })}
+            </select>
+            <select
+              name="difficulty"
+              value={filter.difficulty}
+              onChange={set}
+              className={select}
+            >
               <option value="">All levels</option>
               <option value="easy">Easy</option>
               <option value="medium">Medium</option>
               <option value="hard">Hard</option>
             </select>
-            <select name="count" value={count} onChange={set} className={select}>
+            <select
+              name="count"
+              value={count}
+              onChange={set}
+              className={select}
+            >
               {!sizes.length && <option value={0}>0 questions</option>}
               {sizes.map((n) => (
                 <option key={n} value={n}>
-                  {isAll ? `Up to ${n}` : n === available ? `All ${n}` : n} questions
+                  {isAll ? `Up to ${n}` : n === available ? `All ${n}` : n}{" "}
+                  questions
                 </option>
               ))}
             </select>
-            <button onClick={start} disabled={busy || !available} className={`${button} disabled:opacity-50`}>Start test</button>
+            <button
+              onClick={start}
+              disabled={busy || !available}
+              className={`${button} disabled:opacity-50`}
+            >
+              Start test
+            </button>
             <p className="w-full text-sm text-gray-600">
-              {available === null ? "Checking questions..." : `${available} questions available`}
+              {available === null
+                ? "Checking questions..."
+                : `${available} questions available`}
             </p>
           </div>
         )}
@@ -236,24 +327,43 @@ export default function MockTest() {
         )}
         {running && (
           <div className="sticky top-0 flex justify-between rounded-lg bg-teal-700 px-4 py-3 text-white">
-            <span>Answered {Object.keys(picked).length} of {questions.length}</span>
-            <span>{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>
+            <span>
+              Answered {Object.keys(picked).length} of {questions.length}
+            </span>
+            <span>
+              {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
+            </span>
           </div>
         )}
 
         {questions.map((q, i) => (
-          <div key={q.id} className="rounded-xl border border-gray-200 bg-white p-4">
+          <div
+            key={q.id}
+            className="rounded-xl border border-gray-200 bg-white p-4"
+          >
             <div className="flex items-start justify-between gap-2 text-sm text-gray-500">
               <span>{q.subject}</span>
-              <span className={`shrink-0 rounded-full px-2 py-0.5 capitalize ${levels[q.difficulty?.toLowerCase()] ?? "bg-gray-100"}`}>
+              <span
+                className={`shrink-0 rounded-full px-2 py-0.5 capitalize ${levels[q.difficulty?.toLowerCase()] ?? "bg-gray-100"}`}
+              >
                 {q.difficulty}
               </span>
             </div>
-            <p className="my-2 break-words font-semibold">{i + 1}. {q.text}</p>
+            <p className="my-2 break-words font-semibold">
+              {i + 1}. {q.text}
+            </p>
             {q.options.map((o, n) => (
-              <label key={n} className={`mt-2 flex cursor-pointer gap-3 rounded-lg border p-3 ${style(q, n)}`}>
-                <input type="radio" name={`q${q.id}`} disabled={!!result} checked={picked[q.id] === n}
-                  onChange={() => setPicked({ ...picked, [q.id]: n })} />
+              <label
+                key={n}
+                className={`mt-2 flex cursor-pointer gap-3 rounded-lg border p-3 ${style(q, n)}`}
+              >
+                <input
+                  type="radio"
+                  name={`q${q.id}`}
+                  disabled={!!result}
+                  checked={picked[q.id] === n}
+                  onChange={() => setPicked({ ...picked, [q.id]: n })}
+                />
                 {o}
               </label>
             ))}
@@ -261,7 +371,15 @@ export default function MockTest() {
           </div>
         ))}
 
-        {running && <button onClick={submit} disabled={busy} className={`${button} disabled:opacity-50`}>Submit test</button>}
+        {running && (
+          <button
+            onClick={submit}
+            disabled={busy}
+            className={`${button} disabled:opacity-50`}
+          >
+            Submit test
+          </button>
+        )}
       </div>
     </main>
   );
