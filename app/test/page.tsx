@@ -251,7 +251,7 @@ export default function MockTest() {
               onChange={(e) => setSubject(e.target.value)}
               className={`${select} w-full sm:w-72`}
             >
-              <option value="">All Subject</option>
+              <option value="All Subject">All Subject</option>
               {Object.entries(syllabus).map(([subject, list]) => (
                 <option key={subject} value={subject}>
                   {subject}
@@ -267,6 +267,17 @@ export default function MockTest() {
               <option value="">All chapters</option>
               {Object.entries(syllabus).map(([sub, list]) => {
                 if (sub == subject) {
+                  return (
+                    <span key={list}>
+                      {list.split(";").map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </span>
+                  );
+                }else if (subject == "All Subject"){
+                  console.log("sub",subject);
                   return (
                     <span key={list}>
                       {list.split(";").map((c) => (
