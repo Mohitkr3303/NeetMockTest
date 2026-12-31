@@ -134,7 +134,7 @@ export default function MockTest() {
   const [left, setLeft] = useState(0);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState("All Subject");
 
   const fail = (e: unknown) => setMessage(errorText(e));
   const set = (e: ChangeEvent<HTMLSelectElement>) => {
@@ -228,7 +228,7 @@ export default function MockTest() {
 
   const style = (q: Question, n: number) => {
     if (result) {
-      if (result.correct[q.id] === n) return "border-green-600 bg-green-100";
+      if (Number(result.correct[q.id]) === n) return "border-green-600 bg-green-100";
       return picked[q.id] === n
         ? "border-red-600 bg-red-100"
         : "border-gray-200";
@@ -277,7 +277,6 @@ export default function MockTest() {
                     </span>
                   );
                 }else if (subject == "All Subject"){
-                  console.log("sub",subject);
                   return (
                     <span key={list}>
                       {list.split(";").map((c) => (
