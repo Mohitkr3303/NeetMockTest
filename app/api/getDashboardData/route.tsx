@@ -1,10 +1,12 @@
 import { authOptions } from "@/lib/nextAuth";
 import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   try {
+    await connection();
+
     const session = await getServerSession(authOptions);
     if (!session)
       return NextResponse.json(
