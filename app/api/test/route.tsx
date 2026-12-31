@@ -20,6 +20,13 @@ async function getQuestions(): Promise<Awaited<ReturnType<typeof findAll>>> {
     const cached = await redis.get(CACHE_KEY);
     if (cached) return JSON.parse(String(cached));
 
+    const save = await prisma.question.createMany({
+      data: JSON.parse(String(cached)),
+      skipDuplicates: true,
+    });
+
+    console.log("save", save);
+
     const questions = await findAll();
     if (questions.length) {
       await redis.set(CACHE_KEY, JSON.stringify(questions), {
@@ -75,9 +82,11 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
+
     if (!session) return fail("Unauthorised User", 401);
 
     const { ids, picked = {} } = await req.json();
+
     if (!Array.isArray(ids) || !ids.length || ids.length > MAX_QUESTIONS) {
       return fail("Invalid question list", 400);
     }
@@ -86,17 +95,92 @@ export async function POST(req: NextRequest) {
       where: { id: { in: ids } },
     });
 
+    if (rows.length !== ids.length) {
+      return fail("Some questions were not found", 400);
+    }
+
     let score = 0;
+    const UnattemptedQues = [];
+    const attemptedQues = [];
+    const incorrectAttemptedQues = [];
+    const correctAttemptedQues = [];
+    const subjectCorrectAttemptedQues = [];
+    const subjectIncorrectAttemptedQues = [];
+    const chapterCorrectAttemptedQues = [];
+    const chapterIncorrectAttemptedQues = [];
+    const subjectAttemptedQues = [];
+    const chapterAttemptedQues = [];
+    const subjectUnattemptedQues = [];
+    const chapterUnattemptedQues = [];
+
+    // Store correct answers using question IDs
     const correct: Record<number, number> = {};
 
     for (const q of rows) {
       correct[q.id] = q.answer;
-      if (picked?.[q.id] !== undefined) {
-        score += picked[q.id] === q.answer ? 4 : -1;
+
+      const selectedAnswer = picked?.[q.id];
+
+      if (selectedAnswer !== undefined) {
+        attemptedQues.push(String(q.id));
+
+        chapterAttemptedQues.push(q.chapter);
+        subjectAttemptedQues.push(q.subject);
+
+        if (Number(selectedAnswer) === q.answer) {
+          score += 4;
+
+          correctAttemptedQues.push(String(q.id));
+          chapterCorrectAttemptedQues.push(q.chapter);
+          subjectCorrectAttemptedQues.push(q.subject);
+        } else {
+          score -= 1;
+
+          incorrectAttemptedQues.push(String(q.id));
+          chapterIncorrectAttemptedQues.push(q.chapter);
+          subjectIncorrectAttemptedQues.push(q.subject);
+        }
+      } else {
+        UnattemptedQues.push(String(q.id));
+
+        subjectUnattemptedQues.push(q.subject);
+        chapterUnattemptedQues.push(q.chapter);
       }
     }
 
-    return NextResponse.json({ score, total: rows.length * 4, correct });
+    const PracticeQuestionData = await prisma.userPracticeQuestion.create({
+      data: {
+        correctSolution: correctAttemptedQues,
+        attemptedQuestion: attemptedQues,
+        totalQuestion: ids.map(String),
+        practiceTime: ids.length * 60,
+        authorId: Number(session.user.id),
+        unAttemptedQuestion: UnattemptedQues,
+        incorrectSolution: incorrectAttemptedQues,
+        totalSolution: rows.map((q) => String(q.answer)),
+        chapterAttemptedQuestion: chapterAttemptedQues,
+        chapterCorrectAttemptedQuestion: chapterCorrectAttemptedQues,
+        chapterIncorrectAttemptedQuestion: chapterIncorrectAttemptedQues,
+        chapterUnattemptedQuestion: chapterUnattemptedQues,
+        subjectAttemptedQuestion: subjectAttemptedQues,
+        subjectCorrectAttemptedQuestion: subjectCorrectAttemptedQues,
+        subjectUnattemptedQuestion: subjectUnattemptedQues,
+        SubjectIncorrectAttemptedQuestion: subjectIncorrectAttemptedQues,
+      },
+    });
+
+    await prisma.userInfo.create({
+      data: {
+        authorId: Number(session.user.id),
+        PracticeQuestionId: PracticeQuestionData.id,
+      },
+    });
+
+    return NextResponse.json({
+      score,
+      total: rows.length * 4,
+      correct,
+    });
   } catch (error) {
     console.error("Submit API Error:", error);
     return fail("Something went wrong", 500);
