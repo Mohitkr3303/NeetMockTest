@@ -4,13 +4,8 @@ import { prisma } from "../lib/prisma"; // same client your app uses
 const syllabus: Record<string, string> = {
   Physics: "Physics and Measurement;Kinematics;Laws of Motion;Work, Energy and Power;Rotational Motion;Gravitation;Properties of Solids and Liquids;Thermodynamics;Kinetic Theory of Gases;Oscillations and Waves;Electrostatics;Current Electricity;Magnetic Effects of Current and Magnetism;Electromagnetic Induction and Alternating Currents;Electromagnetic Waves;Optics;Dual Nature of Matter and Radiation;Atoms and Nuclei;Electronic Devices;Experimental Skills",
   Chemistry: "Some Basic Concepts in Chemistry;Atomic Structure;Chemical Bonding and Molecular Structure;Chemical Thermodynamics;Solutions;Equilibrium;Redox Reactions and Electrochemistry;Chemical Kinetics;Classification of Elements and Periodicity;p-Block Elements;d- and f-Block Elements;Coordination Compounds;Purification and Characterisation of Organic Compounds;Basic Principles of Organic Chemistry;Hydrocarbons;Organic Compounds Containing Halogens;Organic Compounds Containing Oxygen;Organic Compounds Containing Nitrogen;Biomolecules;Principles Related to Practical Chemistry",
-  Biology: "Diversity in Living World;Structural Organisation in Animals and Plants;Cell Structure and Function;Plant Physiology;Human Physiology;Reproduction;Genetics and Evolution;Biology and Human Welfare;Biotechnology and Its Applications;Ecology and Environment",
+  Biology: "The Living World;Biological Classification;Plant Kingdom;Animal Kingdom;Morphology of Flowering Plants;Anatomy of Flowering Plants;Structural Organisation in Animals;Cell: The Unit of Life;Biomolecules;Cell Cycle and Cell Division;Photosynthesis in Higher Plants;Respiration in Plants;Plant Growth and Development;Breathing and Exchange of Gases;Body Fluids and Circulation;Excretory Products and Their Elimination;Locomotion and Movement;Neural Control and Coordination;Chemical Coordination and Integration;Sexual Reproduction in Flowering Plants;Human Reproduction;Reproductive Health;Principles of Inheritance and Variation;Molecular Basis of Inheritance;Evolution;Human Health and Disease;Microbes in Human Welfare;Biotechnology: Principles and Processes;Biotechnology and Its Applications;Organisms and Populations;Ecosystem;Biodiversity and Conservation",
 };
-
-// const syllabus: Record<string, string> = {
-//   Chemistry: "Organic Compounds Containing Halogens;Organic Compounds Containing Oxygen;Organic Compounds Containing Nitrogen;Biomolecules;Principles Related to Practical Chemistry",
-//   Biology: "Diversity in Living World;Structural Organisation in Animals and Plants;Cell Structure and Function;Plant Physiology;Human Physiology;Reproduction;Genetics and Evolution;Biology and Human Welfare;Biotechnology and Its Applications;Ecology and Environment",
-// };
 
 type Item = { text: string; options: string[]; answer: number };
 

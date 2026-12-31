@@ -13,14 +13,16 @@ datasource db {
 }
 
 model User {
-  id                  Int     @id @default(autoincrement())
-  name                String  @unique
-  email               String  @unique
-  password            String?
-  provider            String?
-  todos               Todo[]
-  isEmailVerified     Boolean @default(false)
-  isTwoFactorVerified Boolean @default(false)
+  id                    Int                    @id @default(autoincrement())
+  name                  String                 @unique
+  email                 String                 @unique
+  password              String?
+  provider              String?
+  todos                 Todo[]
+  isEmailVerified       Boolean                @default(false)
+  isTwoFactorVerified   Boolean                @default(false)
+  userInfos             UserInfo[]
+  userPracticeQuestions UserPracticeQuestion[]
 }
 
 model Todo {
@@ -37,9 +39,41 @@ model Question {
   id         Int      @id @default(autoincrement())
   subject    String
   chapter    String
-  difficulty String   // easy | medium | hard
+  difficulty String // easy | medium | hard
   text       String   @unique
   options    String[]
-  answer     Int      // index of correct option, 0 to 3
+  answer     Int // index of correct option, 0 to 3
 }
 
+model UserInfo {
+  id                 Int                  @id @default(autoincrement())
+  streak             Int                  @default(0)
+  PracticeQuestion   UserPracticeQuestion @relation(fields: [PracticeQuestionId], references: [id])
+  PracticeQuestionId Int
+  author             User                 @relation(fields: [authorId], references: [id])
+  authorId           Int
+  createdAt          DateTime             @default(now())
+}
+
+model UserPracticeQuestion {
+  id                                Int        @id @default(autoincrement())
+  attemptedQuestion                 String[]
+  correctSolution                   String[]
+  incorrectSolution                 String[]
+  totalQuestion                     String[]
+  totalSolution                     String[]
+  unAttemptedQuestion               String[]
+  subjectCorrectAttemptedQuestion   String[]
+  SubjectIncorrectAttemptedQuestion String[]
+  chapterCorrectAttemptedQuestion   String[]
+  chapterIncorrectAttemptedQuestion String[]
+  subjectAttemptedQuestion          String[]
+  chapterAttemptedQuestion          String[]
+  subjectUnattemptedQuestion        String[]
+  chapterUnattemptedQuestion        String[]
+  practiceTime                      Int        @default(0)
+  userInfos                         UserInfo[]
+  author                            User       @relation(fields: [authorId], references: [id])
+  authorId                          Int
+  createdAt                         DateTime   @default(now())
+}
