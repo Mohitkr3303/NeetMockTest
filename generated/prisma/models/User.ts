@@ -233,6 +233,8 @@ export type UserWhereInput = {
   isEmailVerified?: Prisma.BoolFilter<"User"> | boolean
   isTwoFactorVerified?: Prisma.BoolFilter<"User"> | boolean
   todos?: Prisma.TodoListRelationFilter
+  userInfos?: Prisma.UserInfoListRelationFilter
+  userPracticeQuestions?: Prisma.UserPracticeQuestionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -244,6 +246,8 @@ export type UserOrderByWithRelationInput = {
   isEmailVerified?: Prisma.SortOrder
   isTwoFactorVerified?: Prisma.SortOrder
   todos?: Prisma.TodoOrderByRelationAggregateInput
+  userInfos?: Prisma.UserInfoOrderByRelationAggregateInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -258,6 +262,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isEmailVerified?: Prisma.BoolFilter<"User"> | boolean
   isTwoFactorVerified?: Prisma.BoolFilter<"User"> | boolean
   todos?: Prisma.TodoListRelationFilter
+  userInfos?: Prisma.UserInfoListRelationFilter
+  userPracticeQuestions?: Prisma.UserPracticeQuestionListRelationFilter
 }, "id" | "name" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -296,6 +302,8 @@ export type UserCreateInput = {
   isEmailVerified?: boolean
   isTwoFactorVerified?: boolean
   todos?: Prisma.TodoCreateNestedManyWithoutAuthorInput
+  userInfos?: Prisma.UserInfoCreateNestedManyWithoutAuthorInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -307,6 +315,8 @@ export type UserUncheckedCreateInput = {
   isEmailVerified?: boolean
   isTwoFactorVerified?: boolean
   todos?: Prisma.TodoUncheckedCreateNestedManyWithoutAuthorInput
+  userInfos?: Prisma.UserInfoUncheckedCreateNestedManyWithoutAuthorInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUpdateInput = {
@@ -317,6 +327,8 @@ export type UserUpdateInput = {
   isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   todos?: Prisma.TodoUpdateManyWithoutAuthorNestedInput
+  userInfos?: Prisma.UserInfoUpdateManyWithoutAuthorNestedInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -328,6 +340,8 @@ export type UserUncheckedUpdateInput = {
   isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   todos?: Prisma.TodoUncheckedUpdateManyWithoutAuthorNestedInput
+  userInfos?: Prisma.UserInfoUncheckedUpdateManyWithoutAuthorNestedInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -436,6 +450,34 @@ export type UserUpdateOneRequiredWithoutTodosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTodosInput, Prisma.UserUpdateWithoutTodosInput>, Prisma.UserUncheckedUpdateWithoutTodosInput>
 }
 
+export type UserCreateNestedOneWithoutUserInfosInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserInfosInput, Prisma.UserUncheckedCreateWithoutUserInfosInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserInfosInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUserInfosNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserInfosInput, Prisma.UserUncheckedCreateWithoutUserInfosInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserInfosInput
+  upsert?: Prisma.UserUpsertWithoutUserInfosInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserInfosInput, Prisma.UserUpdateWithoutUserInfosInput>, Prisma.UserUncheckedUpdateWithoutUserInfosInput>
+}
+
+export type UserCreateNestedOneWithoutUserPracticeQuestionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserPracticeQuestionsInput, Prisma.UserUncheckedCreateWithoutUserPracticeQuestionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserPracticeQuestionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUserPracticeQuestionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserPracticeQuestionsInput, Prisma.UserUncheckedCreateWithoutUserPracticeQuestionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserPracticeQuestionsInput
+  upsert?: Prisma.UserUpsertWithoutUserPracticeQuestionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserPracticeQuestionsInput, Prisma.UserUpdateWithoutUserPracticeQuestionsInput>, Prisma.UserUncheckedUpdateWithoutUserPracticeQuestionsInput>
+}
+
 export type UserCreateWithoutTodosInput = {
   name: string
   email: string
@@ -443,6 +485,8 @@ export type UserCreateWithoutTodosInput = {
   provider?: string | null
   isEmailVerified?: boolean
   isTwoFactorVerified?: boolean
+  userInfos?: Prisma.UserInfoCreateNestedManyWithoutAuthorInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutTodosInput = {
@@ -453,6 +497,8 @@ export type UserUncheckedCreateWithoutTodosInput = {
   provider?: string | null
   isEmailVerified?: boolean
   isTwoFactorVerified?: boolean
+  userInfos?: Prisma.UserInfoUncheckedCreateNestedManyWithoutAuthorInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutTodosInput = {
@@ -478,6 +524,8 @@ export type UserUpdateWithoutTodosInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userInfos?: Prisma.UserInfoUpdateManyWithoutAuthorNestedInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTodosInput = {
@@ -488,6 +536,132 @@ export type UserUncheckedUpdateWithoutTodosInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userInfos?: Prisma.UserInfoUncheckedUpdateManyWithoutAuthorNestedInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserCreateWithoutUserInfosInput = {
+  name: string
+  email: string
+  password?: string | null
+  provider?: string | null
+  isEmailVerified?: boolean
+  isTwoFactorVerified?: boolean
+  todos?: Prisma.TodoCreateNestedManyWithoutAuthorInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutUserInfosInput = {
+  id?: number
+  name: string
+  email: string
+  password?: string | null
+  provider?: string | null
+  isEmailVerified?: boolean
+  isTwoFactorVerified?: boolean
+  todos?: Prisma.TodoUncheckedCreateNestedManyWithoutAuthorInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutUserInfosInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserInfosInput, Prisma.UserUncheckedCreateWithoutUserInfosInput>
+}
+
+export type UserUpsertWithoutUserInfosInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUserInfosInput, Prisma.UserUncheckedUpdateWithoutUserInfosInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserInfosInput, Prisma.UserUncheckedCreateWithoutUserInfosInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUserInfosInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUserInfosInput, Prisma.UserUncheckedUpdateWithoutUserInfosInput>
+}
+
+export type UserUpdateWithoutUserInfosInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  todos?: Prisma.TodoUpdateManyWithoutAuthorNestedInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUserInfosInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  todos?: Prisma.TodoUncheckedUpdateManyWithoutAuthorNestedInput
+  userPracticeQuestions?: Prisma.UserPracticeQuestionUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserCreateWithoutUserPracticeQuestionsInput = {
+  name: string
+  email: string
+  password?: string | null
+  provider?: string | null
+  isEmailVerified?: boolean
+  isTwoFactorVerified?: boolean
+  todos?: Prisma.TodoCreateNestedManyWithoutAuthorInput
+  userInfos?: Prisma.UserInfoCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutUserPracticeQuestionsInput = {
+  id?: number
+  name: string
+  email: string
+  password?: string | null
+  provider?: string | null
+  isEmailVerified?: boolean
+  isTwoFactorVerified?: boolean
+  todos?: Prisma.TodoUncheckedCreateNestedManyWithoutAuthorInput
+  userInfos?: Prisma.UserInfoUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutUserPracticeQuestionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserPracticeQuestionsInput, Prisma.UserUncheckedCreateWithoutUserPracticeQuestionsInput>
+}
+
+export type UserUpsertWithoutUserPracticeQuestionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUserPracticeQuestionsInput, Prisma.UserUncheckedUpdateWithoutUserPracticeQuestionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserPracticeQuestionsInput, Prisma.UserUncheckedCreateWithoutUserPracticeQuestionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUserPracticeQuestionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUserPracticeQuestionsInput, Prisma.UserUncheckedUpdateWithoutUserPracticeQuestionsInput>
+}
+
+export type UserUpdateWithoutUserPracticeQuestionsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  todos?: Prisma.TodoUpdateManyWithoutAuthorNestedInput
+  userInfos?: Prisma.UserInfoUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUserPracticeQuestionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isTwoFactorVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  todos?: Prisma.TodoUncheckedUpdateManyWithoutAuthorNestedInput
+  userInfos?: Prisma.UserInfoUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 
@@ -497,10 +671,14 @@ export type UserUncheckedUpdateWithoutTodosInput = {
 
 export type UserCountOutputType = {
   todos: number
+  userInfos: number
+  userPracticeQuestions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   todos?: boolean | UserCountOutputTypeCountTodosArgs
+  userInfos?: boolean | UserCountOutputTypeCountUserInfosArgs
+  userPracticeQuestions?: boolean | UserCountOutputTypeCountUserPracticeQuestionsArgs
 }
 
 /**
@@ -520,6 +698,20 @@ export type UserCountOutputTypeCountTodosArgs<ExtArgs extends runtime.Types.Exte
   where?: Prisma.TodoWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUserInfosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserInfoWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUserPracticeQuestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserPracticeQuestionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -530,6 +722,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isEmailVerified?: boolean
   isTwoFactorVerified?: boolean
   todos?: boolean | Prisma.User$todosArgs<ExtArgs>
+  userInfos?: boolean | Prisma.User$userInfosArgs<ExtArgs>
+  userPracticeQuestions?: boolean | Prisma.User$userPracticeQuestionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -566,6 +760,8 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "provider" | "isEmailVerified" | "isTwoFactorVerified", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   todos?: boolean | Prisma.User$todosArgs<ExtArgs>
+  userInfos?: boolean | Prisma.User$userInfosArgs<ExtArgs>
+  userPracticeQuestions?: boolean | Prisma.User$userPracticeQuestionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -575,6 +771,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     todos: Prisma.$TodoPayload<ExtArgs>[]
+    userInfos: Prisma.$UserInfoPayload<ExtArgs>[]
+    userPracticeQuestions: Prisma.$UserPracticeQuestionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -979,6 +1177,8 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   todos<T extends Prisma.User$todosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$todosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TodoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userInfos<T extends Prisma.User$userInfosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userInfosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserInfoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userPracticeQuestions<T extends Prisma.User$userPracticeQuestionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userPracticeQuestionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPracticeQuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1429,6 +1629,54 @@ export type User$todosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.TodoScalarFieldEnum | Prisma.TodoScalarFieldEnum[]
+}
+
+/**
+ * User.userInfos
+ */
+export type User$userInfosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserInfo
+   */
+  select?: Prisma.UserInfoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserInfo
+   */
+  omit?: Prisma.UserInfoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInfoInclude<ExtArgs> | null
+  where?: Prisma.UserInfoWhereInput
+  orderBy?: Prisma.UserInfoOrderByWithRelationInput | Prisma.UserInfoOrderByWithRelationInput[]
+  cursor?: Prisma.UserInfoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserInfoScalarFieldEnum | Prisma.UserInfoScalarFieldEnum[]
+}
+
+/**
+ * User.userPracticeQuestions
+ */
+export type User$userPracticeQuestionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserPracticeQuestion
+   */
+  select?: Prisma.UserPracticeQuestionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserPracticeQuestion
+   */
+  omit?: Prisma.UserPracticeQuestionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserPracticeQuestionInclude<ExtArgs> | null
+  where?: Prisma.UserPracticeQuestionWhereInput
+  orderBy?: Prisma.UserPracticeQuestionOrderByWithRelationInput | Prisma.UserPracticeQuestionOrderByWithRelationInput[]
+  cursor?: Prisma.UserPracticeQuestionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserPracticeQuestionScalarFieldEnum | Prisma.UserPracticeQuestionScalarFieldEnum[]
 }
 
 /**

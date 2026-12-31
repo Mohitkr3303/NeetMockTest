@@ -11,4 +11,6 @@
 export type * from './models/User'
 export type * from './models/Todo'
 export type * from './models/Question'
+export type * from './models/UserInfo'
+export type * from './models/UserPracticeQuestion'
 export type * from './commonInputTypes'

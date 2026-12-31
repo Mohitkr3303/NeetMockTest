@@ -32,3 +32,13 @@ export type Todo = Prisma.TodoModel
  * 
  */
 export type Question = Prisma.QuestionModel
+/**
+ * Model UserInfo
+ * 
+ */
+export type UserInfo = Prisma.UserInfoModel
+/**
+ * Model UserPracticeQuestion
+ * 
+ */
+export type UserPracticeQuestion = Prisma.UserPracticeQuestionModel

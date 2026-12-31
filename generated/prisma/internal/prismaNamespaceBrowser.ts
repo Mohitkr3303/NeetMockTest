@@ -53,7 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Todo: 'Todo',
-  Question: 'Question'
+  Question: 'Question',
+  UserInfo: 'UserInfo',
+  UserPracticeQuestion: 'UserPracticeQuestion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -107,6 +109,41 @@ export const QuestionScalarFieldEnum = {
 } as const
 
 export type QuestionScalarFieldEnum = (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum]
+
+
+export const UserInfoScalarFieldEnum = {
+  id: 'id',
+  streak: 'streak',
+  PracticeQuestionId: 'PracticeQuestionId',
+  authorId: 'authorId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserInfoScalarFieldEnum = (typeof UserInfoScalarFieldEnum)[keyof typeof UserInfoScalarFieldEnum]
+
+
+export const UserPracticeQuestionScalarFieldEnum = {
+  id: 'id',
+  attemptedQuestion: 'attemptedQuestion',
+  correctSolution: 'correctSolution',
+  incorrectSolution: 'incorrectSolution',
+  totalQuestion: 'totalQuestion',
+  totalSolution: 'totalSolution',
+  unAttemptedQuestion: 'unAttemptedQuestion',
+  subjectCorrectAttemptedQuestion: 'subjectCorrectAttemptedQuestion',
+  SubjectIncorrectAttemptedQuestion: 'SubjectIncorrectAttemptedQuestion',
+  chapterCorrectAttemptedQuestion: 'chapterCorrectAttemptedQuestion',
+  chapterIncorrectAttemptedQuestion: 'chapterIncorrectAttemptedQuestion',
+  subjectAttemptedQuestion: 'subjectAttemptedQuestion',
+  chapterAttemptedQuestion: 'chapterAttemptedQuestion',
+  subjectUnattemptedQuestion: 'subjectUnattemptedQuestion',
+  chapterUnattemptedQuestion: 'chapterUnattemptedQuestion',
+  practiceTime: 'practiceTime',
+  authorId: 'authorId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserPracticeQuestionScalarFieldEnum = (typeof UserPracticeQuestionScalarFieldEnum)[keyof typeof UserPracticeQuestionScalarFieldEnum]
 
 
 export const SortOrder = {

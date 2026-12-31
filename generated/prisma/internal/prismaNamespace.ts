@@ -399,7 +399,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Todo: 'Todo',
-  Question: 'Question'
+  Question: 'Question',
+  UserInfo: 'UserInfo',
+  UserPracticeQuestion: 'UserPracticeQuestion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "todo" | "question"
+    modelProps: "user" | "todo" | "question" | "userInfo" | "userPracticeQuestion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +643,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    UserInfo: {
+      payload: Prisma.$UserInfoPayload<ExtArgs>
+      fields: Prisma.UserInfoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserInfoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserInfoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>
+        }
+        findFirst: {
+          args: Prisma.UserInfoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserInfoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>
+        }
+        findMany: {
+          args: Prisma.UserInfoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>[]
+        }
+        create: {
+          args: Prisma.UserInfoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>
+        }
+        createMany: {
+          args: Prisma.UserInfoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserInfoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>[]
+        }
+        delete: {
+          args: Prisma.UserInfoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>
+        }
+        update: {
+          args: Prisma.UserInfoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserInfoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserInfoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserInfoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserInfoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserInfoPayload>
+        }
+        aggregate: {
+          args: Prisma.UserInfoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserInfo>
+        }
+        groupBy: {
+          args: Prisma.UserInfoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserInfoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserInfoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserInfoCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserPracticeQuestion: {
+      payload: Prisma.$UserPracticeQuestionPayload<ExtArgs>
+      fields: Prisma.UserPracticeQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserPracticeQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserPracticeQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.UserPracticeQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserPracticeQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.UserPracticeQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.UserPracticeQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.UserPracticeQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserPracticeQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.UserPracticeQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>
+        }
+        update: {
+          args: Prisma.UserPracticeQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserPracticeQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserPracticeQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserPracticeQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserPracticeQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPracticeQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.UserPracticeQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserPracticeQuestion>
+        }
+        groupBy: {
+          args: Prisma.UserPracticeQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserPracticeQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserPracticeQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserPracticeQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -715,6 +865,41 @@ export const QuestionScalarFieldEnum = {
 } as const
 
 export type QuestionScalarFieldEnum = (typeof QuestionScalarFieldEnum)[keyof typeof QuestionScalarFieldEnum]
+
+
+export const UserInfoScalarFieldEnum = {
+  id: 'id',
+  streak: 'streak',
+  PracticeQuestionId: 'PracticeQuestionId',
+  authorId: 'authorId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserInfoScalarFieldEnum = (typeof UserInfoScalarFieldEnum)[keyof typeof UserInfoScalarFieldEnum]
+
+
+export const UserPracticeQuestionScalarFieldEnum = {
+  id: 'id',
+  attemptedQuestion: 'attemptedQuestion',
+  correctSolution: 'correctSolution',
+  incorrectSolution: 'incorrectSolution',
+  totalQuestion: 'totalQuestion',
+  totalSolution: 'totalSolution',
+  unAttemptedQuestion: 'unAttemptedQuestion',
+  subjectCorrectAttemptedQuestion: 'subjectCorrectAttemptedQuestion',
+  SubjectIncorrectAttemptedQuestion: 'SubjectIncorrectAttemptedQuestion',
+  chapterCorrectAttemptedQuestion: 'chapterCorrectAttemptedQuestion',
+  chapterIncorrectAttemptedQuestion: 'chapterIncorrectAttemptedQuestion',
+  subjectAttemptedQuestion: 'subjectAttemptedQuestion',
+  chapterAttemptedQuestion: 'chapterAttemptedQuestion',
+  subjectUnattemptedQuestion: 'subjectUnattemptedQuestion',
+  chapterUnattemptedQuestion: 'chapterUnattemptedQuestion',
+  practiceTime: 'practiceTime',
+  authorId: 'authorId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserPracticeQuestionScalarFieldEnum = (typeof UserPracticeQuestionScalarFieldEnum)[keyof typeof UserPracticeQuestionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -963,6 +1148,8 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   todo?: Prisma.TodoOmit
   question?: Prisma.QuestionOmit
+  userInfo?: Prisma.UserInfoOmit
+  userPracticeQuestion?: Prisma.UserPracticeQuestionOmit
 }
 
 /* Types for Logging */

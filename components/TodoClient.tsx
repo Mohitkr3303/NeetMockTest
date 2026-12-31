@@ -186,6 +186,9 @@ function TodoClient() {
           <button onClick={()=> route.push("/test")} className="px-4 py-2 mx-3 cursor-pointer bg-red-500 my-2">
             Question
           </button>
+          <button onClick={()=> route.push("/dashboard")} className="px-4 py-2 cursor-pointer bg-red-500 my-2">
+            Dashboard
+          </button>
         </header>
 
         {/* Error */}
