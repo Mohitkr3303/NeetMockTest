@@ -71,6 +71,8 @@ model UserPracticeQuestion {
   chapterAttemptedQuestion          String[]
   subjectUnattemptedQuestion        String[]
   chapterUnattemptedQuestion        String[]
+  mockTestResult                    Int        @default(0)
+  isMockTest                        Boolean    @default(false)
   practiceTime                      Int        @default(0)
   userInfos                         UserInfo[]
   author                            User       @relation(fields: [authorId], references: [id])

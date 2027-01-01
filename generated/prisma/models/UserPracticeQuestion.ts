@@ -28,18 +28,22 @@ export type AggregateUserPracticeQuestion = {
 
 export type UserPracticeQuestionAvgAggregateOutputType = {
   id: number | null
+  mockTestResult: number | null
   practiceTime: number | null
   authorId: number | null
 }
 
 export type UserPracticeQuestionSumAggregateOutputType = {
   id: number | null
+  mockTestResult: number | null
   practiceTime: number | null
   authorId: number | null
 }
 
 export type UserPracticeQuestionMinAggregateOutputType = {
   id: number | null
+  mockTestResult: number | null
+  isMockTest: boolean | null
   practiceTime: number | null
   authorId: number | null
   createdAt: Date | null
@@ -47,6 +51,8 @@ export type UserPracticeQuestionMinAggregateOutputType = {
 
 export type UserPracticeQuestionMaxAggregateOutputType = {
   id: number | null
+  mockTestResult: number | null
+  isMockTest: boolean | null
   practiceTime: number | null
   authorId: number | null
   createdAt: Date | null
@@ -68,6 +74,8 @@ export type UserPracticeQuestionCountAggregateOutputType = {
   chapterAttemptedQuestion: number
   subjectUnattemptedQuestion: number
   chapterUnattemptedQuestion: number
+  mockTestResult: number
+  isMockTest: number
   practiceTime: number
   authorId: number
   createdAt: number
@@ -77,18 +85,22 @@ export type UserPracticeQuestionCountAggregateOutputType = {
 
 export type UserPracticeQuestionAvgAggregateInputType = {
   id?: true
+  mockTestResult?: true
   practiceTime?: true
   authorId?: true
 }
 
 export type UserPracticeQuestionSumAggregateInputType = {
   id?: true
+  mockTestResult?: true
   practiceTime?: true
   authorId?: true
 }
 
 export type UserPracticeQuestionMinAggregateInputType = {
   id?: true
+  mockTestResult?: true
+  isMockTest?: true
   practiceTime?: true
   authorId?: true
   createdAt?: true
@@ -96,6 +108,8 @@ export type UserPracticeQuestionMinAggregateInputType = {
 
 export type UserPracticeQuestionMaxAggregateInputType = {
   id?: true
+  mockTestResult?: true
+  isMockTest?: true
   practiceTime?: true
   authorId?: true
   createdAt?: true
@@ -117,6 +131,8 @@ export type UserPracticeQuestionCountAggregateInputType = {
   chapterAttemptedQuestion?: true
   subjectUnattemptedQuestion?: true
   chapterUnattemptedQuestion?: true
+  mockTestResult?: true
+  isMockTest?: true
   practiceTime?: true
   authorId?: true
   createdAt?: true
@@ -225,6 +241,8 @@ export type UserPracticeQuestionGroupByOutputType = {
   chapterAttemptedQuestion: string[]
   subjectUnattemptedQuestion: string[]
   chapterUnattemptedQuestion: string[]
+  mockTestResult: number
+  isMockTest: boolean
   practiceTime: number
   authorId: number
   createdAt: Date
@@ -269,6 +287,8 @@ export type UserPracticeQuestionWhereInput = {
   chapterAttemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   subjectUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   chapterUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
+  mockTestResult?: Prisma.IntFilter<"UserPracticeQuestion"> | number
+  isMockTest?: Prisma.BoolFilter<"UserPracticeQuestion"> | boolean
   practiceTime?: Prisma.IntFilter<"UserPracticeQuestion"> | number
   authorId?: Prisma.IntFilter<"UserPracticeQuestion"> | number
   createdAt?: Prisma.DateTimeFilter<"UserPracticeQuestion"> | Date | string
@@ -292,6 +312,8 @@ export type UserPracticeQuestionOrderByWithRelationInput = {
   chapterAttemptedQuestion?: Prisma.SortOrder
   subjectUnattemptedQuestion?: Prisma.SortOrder
   chapterUnattemptedQuestion?: Prisma.SortOrder
+  mockTestResult?: Prisma.SortOrder
+  isMockTest?: Prisma.SortOrder
   practiceTime?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -318,6 +340,8 @@ export type UserPracticeQuestionWhereUniqueInput = Prisma.AtLeast<{
   chapterAttemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   subjectUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   chapterUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
+  mockTestResult?: Prisma.IntFilter<"UserPracticeQuestion"> | number
+  isMockTest?: Prisma.BoolFilter<"UserPracticeQuestion"> | boolean
   practiceTime?: Prisma.IntFilter<"UserPracticeQuestion"> | number
   authorId?: Prisma.IntFilter<"UserPracticeQuestion"> | number
   createdAt?: Prisma.DateTimeFilter<"UserPracticeQuestion"> | Date | string
@@ -341,6 +365,8 @@ export type UserPracticeQuestionOrderByWithAggregationInput = {
   chapterAttemptedQuestion?: Prisma.SortOrder
   subjectUnattemptedQuestion?: Prisma.SortOrder
   chapterUnattemptedQuestion?: Prisma.SortOrder
+  mockTestResult?: Prisma.SortOrder
+  isMockTest?: Prisma.SortOrder
   practiceTime?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -370,6 +396,8 @@ export type UserPracticeQuestionScalarWhereWithAggregatesInput = {
   chapterAttemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   subjectUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   chapterUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
+  mockTestResult?: Prisma.IntWithAggregatesFilter<"UserPracticeQuestion"> | number
+  isMockTest?: Prisma.BoolWithAggregatesFilter<"UserPracticeQuestion"> | boolean
   practiceTime?: Prisma.IntWithAggregatesFilter<"UserPracticeQuestion"> | number
   authorId?: Prisma.IntWithAggregatesFilter<"UserPracticeQuestion"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserPracticeQuestion"> | Date | string
@@ -390,6 +418,8 @@ export type UserPracticeQuestionCreateInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   createdAt?: Date | string
   userInfos?: Prisma.UserInfoCreateNestedManyWithoutPracticeQuestionInput
@@ -412,6 +442,8 @@ export type UserPracticeQuestionUncheckedCreateInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   authorId: number
   createdAt?: Date | string
@@ -433,6 +465,8 @@ export type UserPracticeQuestionUpdateInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userInfos?: Prisma.UserInfoUpdateManyWithoutPracticeQuestionNestedInput
@@ -455,6 +489,8 @@ export type UserPracticeQuestionUncheckedUpdateInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -477,6 +513,8 @@ export type UserPracticeQuestionCreateManyInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   authorId: number
   createdAt?: Date | string
@@ -497,6 +535,8 @@ export type UserPracticeQuestionUpdateManyMutationInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -517,6 +557,8 @@ export type UserPracticeQuestionUncheckedUpdateManyInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -553,6 +595,8 @@ export type UserPracticeQuestionCountOrderByAggregateInput = {
   chapterAttemptedQuestion?: Prisma.SortOrder
   subjectUnattemptedQuestion?: Prisma.SortOrder
   chapterUnattemptedQuestion?: Prisma.SortOrder
+  mockTestResult?: Prisma.SortOrder
+  isMockTest?: Prisma.SortOrder
   practiceTime?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -560,12 +604,15 @@ export type UserPracticeQuestionCountOrderByAggregateInput = {
 
 export type UserPracticeQuestionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  mockTestResult?: Prisma.SortOrder
   practiceTime?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
 }
 
 export type UserPracticeQuestionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  mockTestResult?: Prisma.SortOrder
+  isMockTest?: Prisma.SortOrder
   practiceTime?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -573,6 +620,8 @@ export type UserPracticeQuestionMaxOrderByAggregateInput = {
 
 export type UserPracticeQuestionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  mockTestResult?: Prisma.SortOrder
+  isMockTest?: Prisma.SortOrder
   practiceTime?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -580,6 +629,7 @@ export type UserPracticeQuestionMinOrderByAggregateInput = {
 
 export type UserPracticeQuestionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  mockTestResult?: Prisma.SortOrder
   practiceTime?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
 }
@@ -781,6 +831,8 @@ export type UserPracticeQuestionCreateWithoutAuthorInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   createdAt?: Date | string
   userInfos?: Prisma.UserInfoCreateNestedManyWithoutPracticeQuestionInput
@@ -802,6 +854,8 @@ export type UserPracticeQuestionUncheckedCreateWithoutAuthorInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   createdAt?: Date | string
   userInfos?: Prisma.UserInfoUncheckedCreateNestedManyWithoutPracticeQuestionInput
@@ -852,6 +906,8 @@ export type UserPracticeQuestionScalarWhereInput = {
   chapterAttemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   subjectUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
   chapterUnattemptedQuestion?: Prisma.StringNullableListFilter<"UserPracticeQuestion">
+  mockTestResult?: Prisma.IntFilter<"UserPracticeQuestion"> | number
+  isMockTest?: Prisma.BoolFilter<"UserPracticeQuestion"> | boolean
   practiceTime?: Prisma.IntFilter<"UserPracticeQuestion"> | number
   authorId?: Prisma.IntFilter<"UserPracticeQuestion"> | number
   createdAt?: Prisma.DateTimeFilter<"UserPracticeQuestion"> | Date | string
@@ -872,6 +928,8 @@ export type UserPracticeQuestionCreateWithoutUserInfosInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   createdAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutUserPracticeQuestionsInput
@@ -893,6 +951,8 @@ export type UserPracticeQuestionUncheckedCreateWithoutUserInfosInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   authorId: number
   createdAt?: Date | string
@@ -929,6 +989,8 @@ export type UserPracticeQuestionUpdateWithoutUserInfosInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutUserPracticeQuestionsNestedInput
@@ -950,6 +1012,8 @@ export type UserPracticeQuestionUncheckedUpdateWithoutUserInfosInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -971,6 +1035,8 @@ export type UserPracticeQuestionCreateManyAuthorInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionCreatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: number
+  isMockTest?: boolean
   practiceTime?: number
   createdAt?: Date | string
 }
@@ -990,6 +1056,8 @@ export type UserPracticeQuestionUpdateWithoutAuthorInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userInfos?: Prisma.UserInfoUpdateManyWithoutPracticeQuestionNestedInput
@@ -1011,6 +1079,8 @@ export type UserPracticeQuestionUncheckedUpdateWithoutAuthorInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userInfos?: Prisma.UserInfoUncheckedUpdateManyWithoutPracticeQuestionNestedInput
@@ -1032,6 +1102,8 @@ export type UserPracticeQuestionUncheckedUpdateManyWithoutAuthorInput = {
   chapterAttemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterAttemptedQuestionInput | string[]
   subjectUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatesubjectUnattemptedQuestionInput | string[]
   chapterUnattemptedQuestion?: Prisma.UserPracticeQuestionUpdatechapterUnattemptedQuestionInput | string[]
+  mockTestResult?: Prisma.IntFieldUpdateOperationsInput | number
+  isMockTest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   practiceTime?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1083,6 +1155,8 @@ export type UserPracticeQuestionSelect<ExtArgs extends runtime.Types.Extensions.
   chapterAttemptedQuestion?: boolean
   subjectUnattemptedQuestion?: boolean
   chapterUnattemptedQuestion?: boolean
+  mockTestResult?: boolean
+  isMockTest?: boolean
   practiceTime?: boolean
   authorId?: boolean
   createdAt?: boolean
@@ -1107,6 +1181,8 @@ export type UserPracticeQuestionSelectCreateManyAndReturn<ExtArgs extends runtim
   chapterAttemptedQuestion?: boolean
   subjectUnattemptedQuestion?: boolean
   chapterUnattemptedQuestion?: boolean
+  mockTestResult?: boolean
+  isMockTest?: boolean
   practiceTime?: boolean
   authorId?: boolean
   createdAt?: boolean
@@ -1129,6 +1205,8 @@ export type UserPracticeQuestionSelectUpdateManyAndReturn<ExtArgs extends runtim
   chapterAttemptedQuestion?: boolean
   subjectUnattemptedQuestion?: boolean
   chapterUnattemptedQuestion?: boolean
+  mockTestResult?: boolean
+  isMockTest?: boolean
   practiceTime?: boolean
   authorId?: boolean
   createdAt?: boolean
@@ -1151,12 +1229,14 @@ export type UserPracticeQuestionSelectScalar = {
   chapterAttemptedQuestion?: boolean
   subjectUnattemptedQuestion?: boolean
   chapterUnattemptedQuestion?: boolean
+  mockTestResult?: boolean
+  isMockTest?: boolean
   practiceTime?: boolean
   authorId?: boolean
   createdAt?: boolean
 }
 
-export type UserPracticeQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptedQuestion" | "correctSolution" | "incorrectSolution" | "totalQuestion" | "totalSolution" | "unAttemptedQuestion" | "subjectCorrectAttemptedQuestion" | "SubjectIncorrectAttemptedQuestion" | "chapterCorrectAttemptedQuestion" | "chapterIncorrectAttemptedQuestion" | "subjectAttemptedQuestion" | "chapterAttemptedQuestion" | "subjectUnattemptedQuestion" | "chapterUnattemptedQuestion" | "practiceTime" | "authorId" | "createdAt", ExtArgs["result"]["userPracticeQuestion"]>
+export type UserPracticeQuestionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "attemptedQuestion" | "correctSolution" | "incorrectSolution" | "totalQuestion" | "totalSolution" | "unAttemptedQuestion" | "subjectCorrectAttemptedQuestion" | "SubjectIncorrectAttemptedQuestion" | "chapterCorrectAttemptedQuestion" | "chapterIncorrectAttemptedQuestion" | "subjectAttemptedQuestion" | "chapterAttemptedQuestion" | "subjectUnattemptedQuestion" | "chapterUnattemptedQuestion" | "mockTestResult" | "isMockTest" | "practiceTime" | "authorId" | "createdAt", ExtArgs["result"]["userPracticeQuestion"]>
 export type UserPracticeQuestionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   userInfos?: boolean | Prisma.UserPracticeQuestion$userInfosArgs<ExtArgs>
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1191,6 +1271,8 @@ export type $UserPracticeQuestionPayload<ExtArgs extends runtime.Types.Extension
     chapterAttemptedQuestion: string[]
     subjectUnattemptedQuestion: string[]
     chapterUnattemptedQuestion: string[]
+    mockTestResult: number
+    isMockTest: boolean
     practiceTime: number
     authorId: number
     createdAt: Date
@@ -1634,6 +1716,8 @@ export interface UserPracticeQuestionFieldRefs {
   readonly chapterAttemptedQuestion: Prisma.FieldRef<"UserPracticeQuestion", 'String[]'>
   readonly subjectUnattemptedQuestion: Prisma.FieldRef<"UserPracticeQuestion", 'String[]'>
   readonly chapterUnattemptedQuestion: Prisma.FieldRef<"UserPracticeQuestion", 'String[]'>
+  readonly mockTestResult: Prisma.FieldRef<"UserPracticeQuestion", 'Int'>
+  readonly isMockTest: Prisma.FieldRef<"UserPracticeQuestion", 'Boolean'>
   readonly practiceTime: Prisma.FieldRef<"UserPracticeQuestion", 'Int'>
   readonly authorId: Prisma.FieldRef<"UserPracticeQuestion", 'Int'>
   readonly createdAt: Prisma.FieldRef<"UserPracticeQuestion", 'DateTime'>

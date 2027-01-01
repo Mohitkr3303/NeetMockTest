@@ -138,6 +138,8 @@ export const UserPracticeQuestionScalarFieldEnum = {
   chapterAttemptedQuestion: 'chapterAttemptedQuestion',
   subjectUnattemptedQuestion: 'subjectUnattemptedQuestion',
   chapterUnattemptedQuestion: 'chapterUnattemptedQuestion',
+  mockTestResult: 'mockTestResult',
+  isMockTest: 'isMockTest',
   practiceTime: 'practiceTime',
   authorId: 'authorId',
   createdAt: 'createdAt'
