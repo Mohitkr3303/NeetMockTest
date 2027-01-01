@@ -228,11 +228,15 @@ export default function MockTest() {
 
   const style = (q: Question, n: number) => {
     if (result) {
-      if (Number(result.correct[q.id]) === n) return "border-green-600 bg-green-100";
+      if (Number(result.correct?.[q.id]) === n) {
+        return "border-green-600 bg-green-100";
+      }
+
       return picked[q.id] === n
         ? "border-red-600 bg-red-100"
         : "border-gray-200";
     }
+
     return picked[q.id] === n
       ? "border-teal-700 bg-teal-50"
       : "border-gray-200 hover:bg-gray-50";
@@ -248,7 +252,15 @@ export default function MockTest() {
             <select
               name="chapter"
               value={subject}
-              onChange={(e) => setSubject(e.target.value)}
+              onChange={(e) => {
+                setSubject(e.target.value);
+                setFilter((prev) => ({
+                  ...prev,
+                  chapter: "",
+                  count: "180",
+                }));
+                setMessage("");
+              }}
               className={`${select} w-full sm:w-72`}
             >
               <option value="All Subject">All Subject</option>
@@ -265,28 +277,21 @@ export default function MockTest() {
               className={`${select} w-full sm:w-72`}
             >
               <option value="">All chapters</option>
+
               {Object.entries(syllabus).map(([sub, list]) => {
-                if (sub == subject) {
-                  return (
-                    <span key={list}>
-                      {list.split(";").map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </span>
-                  );
-                }else if (subject == "All Subject"){
-                  return (
-                    <span key={list}>
-                      {list.split(";").map((c) => (
-                        <option key={c} value={c}>
-                          {c}
-                        </option>
-                      ))}
-                    </span>
-                  );
+                if (subject !== "All Subject" && subject !== sub) {
+                  return null;
                 }
+
+                return (
+                  <optgroup key={sub} label={sub}>
+                    {list.split(";").map((chapter) => (
+                      <option key={chapter} value={chapter}>
+                        {chapter}
+                      </option>
+                    ))}
+                  </optgroup>
+                );
               })}
             </select>
             <select
@@ -372,7 +377,12 @@ export default function MockTest() {
                   name={`q${q.id}`}
                   disabled={!!result}
                   checked={picked[q.id] === n}
-                  onChange={() => setPicked({ ...picked, [q.id]: n })}
+                  onChange={() =>
+                    setPicked((prev) => ({
+                      ...prev,
+                      [q.id]: n,
+                    }))
+                  }
                 />
                 {o}
               </label>

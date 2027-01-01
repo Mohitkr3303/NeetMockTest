@@ -317,7 +317,7 @@ export default function Dashboard() {
             </p>
 
             <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-              Welcome back, Dheeplu Peeplu! 👋
+              Welcome back, {profile.name}! 👋
             </h1>
 
             <p className="mt-2 text-sm text-slate-500">
