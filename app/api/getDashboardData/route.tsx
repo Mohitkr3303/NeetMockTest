@@ -321,6 +321,32 @@ export async function GET(request: NextRequest) {
       }
     }
 
+    const latestMockTests = await prisma.userPracticeQuestion.findMany({
+      where: {
+        authorId: Number(session.user.id),
+        isMockTest: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+      take: 3,
+      select: {
+        id: true,
+        mockTestResult: true,
+        createdAt: true,
+      },
+    });
+
+    const estimatedScore =
+      latestMockTests.length === 0
+        ? null
+        : Math.round(
+            latestMockTests.reduce(
+              (total, test) => total + test.mockTestResult,
+              0,
+            ) / latestMockTests.length,
+          );
+
     return NextResponse.json({
       success: true,
       message: "Dashboard data fetched successfully",
@@ -344,11 +370,14 @@ export async function GET(request: NextRequest) {
         },
 
         neetScore: {
-          estimatedScore: null,
+          estimatedScore,
           maximumScore: 720,
-          note: "An estimated NEET score requires full mock test performance data.",
+          testsUsed: latestMockTests.length,
+          note:
+            latestMockTests.length === 0
+              ? "Attempt a full mock test to see your estimated NEET score."
+              : `Estimated from your latest ${latestMockTests.length} mock test(s). Not a guaranteed NEET result.`,
         },
-
         subjectPerformance,
 
         weakChapters,

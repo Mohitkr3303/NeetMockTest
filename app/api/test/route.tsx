@@ -91,6 +91,15 @@ export async function POST(req: NextRequest) {
       return fail("Invalid question list", 400);
     }
 
+    // if (
+    //   !Array.isArray(ids) ||
+    //   ids.length !== 180 ||
+    //   !ids.every((id) => Number.isInteger(id)) ||
+    //   new Set(ids).size !== 180
+    // ) {
+    //   return fail("A mock test must contain 180 unique questions", 400);
+    // }
+
     const rows = await prisma.question.findMany({
       where: { id: { in: ids } },
     });
@@ -100,80 +109,105 @@ export async function POST(req: NextRequest) {
     }
 
     let score = 0;
-    const UnattemptedQues = [];
-    const attemptedQues = [];
-    const incorrectAttemptedQues = [];
-    const correctAttemptedQues = [];
-    const subjectCorrectAttemptedQues = [];
-    const subjectIncorrectAttemptedQues = [];
-    const chapterCorrectAttemptedQues = [];
-    const chapterIncorrectAttemptedQues = [];
-    const subjectAttemptedQues = [];
-    const chapterAttemptedQues = [];
-    const subjectUnattemptedQues = [];
-    const chapterUnattemptedQues = [];
+    const UnattemptedQues: string[] = [];
+    const attemptedQues: string[] = [];
+    const incorrectAttemptedQues: string[] = [];
+    const correctAttemptedQues: string[] = [];
+
+    const subjectCorrectAttemptedQues: string[] = [];
+    const subjectIncorrectAttemptedQues: string[] = [];
+
+    const chapterCorrectAttemptedQues: string[] = [];
+    const chapterIncorrectAttemptedQues: string[] = [];
+
+    const subjectAttemptedQues: string[] = [];
+    const chapterAttemptedQues: string[] = [];
+
+    const subjectUnattemptedQues: string[] = [];
+    const chapterUnattemptedQues: string[] = [];
 
     // Store correct answers using question IDs
     const correct: Record<number, number> = {};
+
+    if (!picked || typeof picked !== "object" || Array.isArray(picked)) {
+      return fail("Invalid answer format", 400);
+    }
 
     for (const q of rows) {
       correct[q.id] = q.answer;
 
       const selectedAnswer = picked?.[q.id];
 
-      if (selectedAnswer !== undefined) {
+      if (
+        selectedAnswer !== undefined &&
+        selectedAnswer !== null &&
+        selectedAnswer !== ""
+      ) {
+        const answer = Number(selectedAnswer);
+
+        if (
+          !Number.isInteger(answer) ||
+          answer < 0 ||
+          answer >= q.options.length
+        ) {
+          return fail(`Invalid answer for question ${q.id}`, 400);
+        }
+
         attemptedQues.push(String(q.id));
 
         chapterAttemptedQues.push(q.chapter);
         subjectAttemptedQues.push(q.subject);
 
-        if (Number(selectedAnswer) === q.answer) {
+        if (answer === q.answer) {
           score += 4;
-
           correctAttemptedQues.push(String(q.id));
           chapterCorrectAttemptedQues.push(q.chapter);
           subjectCorrectAttemptedQues.push(q.subject);
         } else {
           score -= 1;
-
           incorrectAttemptedQues.push(String(q.id));
           chapterIncorrectAttemptedQues.push(q.chapter);
           subjectIncorrectAttemptedQues.push(q.subject);
         }
       } else {
         UnattemptedQues.push(String(q.id));
-
         subjectUnattemptedQues.push(q.subject);
         chapterUnattemptedQues.push(q.chapter);
       }
     }
 
-    const PracticeQuestionData = await prisma.userPracticeQuestion.create({
-      data: {
-        correctSolution: correctAttemptedQues,
-        attemptedQuestion: attemptedQues,
-        totalQuestion: ids.map(String),
-        practiceTime: ids.length * 60,
-        authorId: Number(session.user.id),
-        unAttemptedQuestion: UnattemptedQues,
-        incorrectSolution: incorrectAttemptedQues,
-        totalSolution: rows.map((q) => String(q.answer)),
-        chapterAttemptedQuestion: chapterAttemptedQues,
-        chapterCorrectAttemptedQuestion: chapterCorrectAttemptedQues,
-        chapterIncorrectAttemptedQuestion: chapterIncorrectAttemptedQues,
-        chapterUnattemptedQuestion: chapterUnattemptedQues,
-        subjectAttemptedQuestion: subjectAttemptedQues,
-        subjectCorrectAttemptedQuestion: subjectCorrectAttemptedQues,
-        subjectUnattemptedQuestion: subjectUnattemptedQues,
-        SubjectIncorrectAttemptedQuestion: subjectIncorrectAttemptedQues,
-      },
-    });
+    const PracticeQuestionDataTest = await prisma.$transaction(async (tx) => {
+      const practice = await tx.userPracticeQuestion.create({
+        data: {
+          correctSolution: correctAttemptedQues,
+          attemptedQuestion: attemptedQues,
+          totalQuestion: ids.map(String),
+          practiceTime: ids.length * 60,
+          authorId: Number(session.user.id),
+          unAttemptedQuestion: UnattemptedQues,
+          incorrectSolution: incorrectAttemptedQues,
+          totalSolution: rows.map((q) => String(q.answer)),
+          chapterAttemptedQuestion: chapterAttemptedQues,
+          chapterCorrectAttemptedQuestion: chapterCorrectAttemptedQues,
+          chapterIncorrectAttemptedQuestion: chapterIncorrectAttemptedQues,
+          chapterUnattemptedQuestion: chapterUnattemptedQues,
+          subjectAttemptedQuestion: subjectAttemptedQues,
+          subjectCorrectAttemptedQuestion: subjectCorrectAttemptedQues,
+          subjectUnattemptedQuestion: subjectUnattemptedQues,
+          SubjectIncorrectAttemptedQuestion: subjectIncorrectAttemptedQues,
+          isMockTest: new Set(ids).size === 180 ? true : false,
+          mockTestResult: score,
+        },
+      });
 
-    await prisma.userInfo.create({
-      data: {
-        authorId: Number(session.user.id),
-        PracticeQuestionId: PracticeQuestionData.id,
-      },
+      await tx.userInfo.create({
+        data: {
+          authorId: Number(session.user.id),
+          PracticeQuestionId: practice.id,
+        },
+      });
+
+      return practice;
     });
 
     return NextResponse.json({
